@@ -1,0 +1,25 @@
+form onsubmit="return validateForm()">
+  <input type="text" id="name" placeholder="Enter Name">
+  <input type="email" id="email" placeholder="Enter Email">
+  <input type="password" id="password" placeholder="Enter Password">
+  <button type="submit">Register</button>
+</form>
+
+<script>
+function validateForm(){
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let pass = document.getElementById("password").value;
+
+  if(name == "" || email == "" || pass == ""){
+    alert("All fields are required!");
+    return false;
+  }
+  if(pass.length < 6){
+    alert("Password must be at least 6 characters");
+    return false;
+  }
+  alert("Registration Successful!");
+  return true;
+}
+</script>
